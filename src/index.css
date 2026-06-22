@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #E4E8E3;
+  color: #0F1F17;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Clash Display', sans-serif;
+}
+
+/* Subtle dotted/dashed texture used on dark green sections, echoing the Figma hero background */
+.texture-dashes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 64px
+  );
+}
+
+/* Slow rotation for circular badge/seal elements */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow {
+    animation: none;
+  }
+}
+
+/* Custom focus ring for accessibility, tuned to the terracotta accent */
+:focus-visible {
+  outline: 2px solid #E09B6B;
+  outline-offset: 2px;
+}
+
+/* Asymmetric "blob" image shape used across sections (project image, quality section, CTA) */
+.blob-shape {
+  border-radius: 3rem 6rem 3rem 6rem / 5rem 3rem 6rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .blob-shape {
+    border-radius: 4rem 9rem 4rem 9rem / 7rem 4rem 9rem 4rem;
+  }
+}
